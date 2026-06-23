@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Open Account — RonnyBank Kenya{% endblock %}
+{% block content %}
+<div class="auth-page wide">
+  <div class="auth-card wide">
+    <div class="auth-header">
+      <div class="auth-icon">📝</div>
+      <h1>Open a Free Account</h1>
+      <p>Join RonnyBank Kenya today — takes less than 2 minutes</p>
+    </div>
+    <form method="POST" action="{{ url_for('signup') }}" class="auth-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="full_name" placeholder="e.g. John Kamau" required>
+        </div>
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="e.g. johnkamau (no spaces)" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="password" name="password" placeholder="Min 8 chars, 1 letter + 1 number" required>
+            <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="confirm" name="confirm" placeholder="Repeat your password" required>
+            <button type="button" class="toggle-pw" onclick="togglePassword('confirm', this)">👁</button>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Transaction PIN (4 digits)</label>
+          <input type="password" name="pin" placeholder="4-digit PIN for transactions" maxlength="4" required inputmode="numeric">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" name="phone" placeholder="e.g. 0712345678" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>National ID Number</label>
+          <input type="text" name="id_number" placeholder="Your National ID" required>
+        </div>
+        <div class="form-group">
+          <label>Account Type</label>
+          <select name="acc_type">
+            <option value="Savings">Savings Account</option>
+            <option value="Current">Current Account</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Opening Deposit (KES) — Minimum KES 100</label>
+        <input type="number" name="opening" placeholder="e.g. 500" min="100" step="0.01" required>
+      </div>
+      <div class="form-tip">
+        🔒 Your password is encrypted before storage. We never store plain passwords.
+      </div>
+      <button type="submit" class="btn-primary btn-full">Create My Account →</button>
+    </form>
+    <div class="auth-footer">
+      <p>Already have an account? <a href="{{ url_for('login') }}">Login →</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

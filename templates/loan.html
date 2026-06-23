@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Apply for Loan — RonnyBank{% endblock %}
+{% block content %}
+<div class="tx-page">
+  <div class="tx-card">
+    <div class="tx-card-header loan-header">
+      <div class="tx-card-icon">🏦</div>
+      <h1>Apply for a Loan</h1>
+      <p>Balance: <strong>KES {{ "{:,.2f}".format(account.balance) }}</strong></p>
+    </div>
+
+    {% if account.loan_balance > 0 %}
+    <div class="loan-warning">
+      ⚠️ You have an outstanding loan of <strong>KES {{ "{:,.2f}".format(account.loan_balance) }}</strong>.
+      Please <a href="{{ url_for('repay') }}">repay it</a> before applying for a new one.
+    </div>
+    {% else %}
+    <div class="loan-info-box">
+      <div class="loan-info-row">
+        <span>Maximum Loan</span>
+        <strong>KES {{ "{:,.2f}".format(max_loan) }}</strong>
+      </div>
+      <div class="loan-info-row">
+        <span>Interest Rate</span>
+        <strong>{{ interest_rate }}% (flat)</strong>
+      </div>
+      <div class="loan-info-row">
+        <span>Repayment</span>
+        <strong>Anytime — no fixed deadline</strong>
+      </div>
+    </div>
+    <form method="POST" class="tx-form">
+      <div class="form-group">
+        <label>Loan Amount (KES)</label>
+        <input type="number" name="amount" id="loan-amount"
+               placeholder="Enter loan amount"
+               min="1" max="{{ max_loan }}" step="0.01" required autofocus
+               oninput="calcRepayable(this.value)">
+        <div id="loan-calc" class="loan-calc"></div>
+      </div>
+      <div class="form-group">
+        <label>Transaction PIN</label>
+        <input type="password" name="pin" placeholder="Enter your 4-digit PIN" maxlength="4" inputmode="numeric" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Apply for Loan →</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-back">← Back to Dashboard</a>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function calcRepayable(amount) {
+  const el = document.getElementById('loan-calc');
+  const amt = parseFloat(amount);
+  if (!amt || amt <= 0) { el.innerHTML = ''; return; }
+  const interest = (amt * 0.05).toFixed(2);
+  const total    = (amt + parseFloat(interest)).toFixed(2);
+  el.innerHTML = `
+    <div class="calc-row"><span>Interest (5%)</span><strong>KES ${parseFloat(interest).toLocaleString('en-KE', {minimumFractionDigits:2})}</strong></div>
+    <div class="calc-row total"><span>Total Repayable</span><strong>KES ${parseFloat(total).toLocaleString('en-KE', {minimumFractionDigits:2})}</strong></div>
+  `;
+}
+</script>
+{% endblock %}

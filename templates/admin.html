@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel — RonnyBank{% endblock %}
+{% block content %}
+<div class="container admin-page">
+  <div class="admin-header">
+    <h1>🔧 Admin Panel</h1>
+    <a href="{{ url_for('logout') }}" class="btn-outline">Logout</a>
+  </div>
+
+  <!-- Stats -->
+  <div class="admin-stats">
+    <div class="admin-stat">
+      <strong>{{ accounts|length }}</strong>
+      <span>Total Accounts</span>
+    </div>
+    <div class="admin-stat">
+      <strong>KES {{ "{:,.2f}".format(total_balance) }}</strong>
+      <span>Total Deposits</span>
+    </div>
+    <div class="admin-stat">
+      <strong>KES {{ "{:,.2f}".format(total_loans) }}</strong>
+      <span>Outstanding Loans</span>
+    </div>
+    <div class="admin-stat">
+      <strong>{{ total_tx }}</strong>
+      <span>Total Transactions</span>
+    </div>
+  </div>
+
+  <!-- Accounts Table -->
+  <div class="statement-table-wrap">
+    <table class="statement-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Username</th>
+          <th>Account No</th>
+          <th>Type</th>
+          <th>Balance</th>
+          <th>Loan</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for uname, acc in accounts.items() %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ acc.full_name }}</td>
+          <td>{{ uname }}</td>
+          <td>{{ acc.account_number }}</td>
+          <td>{{ acc.account_type }}</td>
+          <td class="amount-in">KES {{ "{:,.2f}".format(acc.balance) }}</td>
+          <td class="{{ 'amount-out' if acc.loan_balance > 0 else '' }}">KES {{ "{:,.2f}".format(acc.loan_balance) }}</td>
+          <td>
+            <span class="tx-badge {{ 'badge-out' if acc.frozen else 'badge-in' }}">
+              {{ '❄️ Frozen' if acc.frozen else '✅ Active' }}
+            </span>
+          </td>
+          <td>
+            {% if acc.frozen %}
+            <a href="{{ url_for('admin_unfreeze', username=uname) }}" class="admin-action-btn unfreeze">Unfreeze</a>
+            {% else %}
+            <a href="{{ url_for('admin_freeze', username=uname) }}" class="admin-action-btn freeze"
+               onclick="return confirm('Freeze {{ acc.full_name }}?')">Freeze</a>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

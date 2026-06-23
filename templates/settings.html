@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Settings — RonnyBank{% endblock %}
+{% block content %}
+<div class="container settings-page">
+  <h1>Account Settings</h1>
+
+  <div class="settings-grid">
+    <!-- Change Password -->
+    <div class="settings-card">
+      <div class="settings-card-title">🔑 Change Password</div>
+      <form method="POST" class="tx-form">
+        <input type="hidden" name="action" value="change_password">
+        <div class="form-group">
+          <label>Current Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="old_pw" name="old_password" placeholder="Current password" required>
+            <button type="button" class="toggle-pw" onclick="togglePassword('old_pw',this)">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="new_pw" name="new_password" placeholder="Min 8 chars, letter + number" required>
+            <button type="button" class="toggle-pw" onclick="togglePassword('new_pw',this)">👁</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm New Password</label>
+          <div class="input-with-toggle">
+            <input type="password" id="conf_pw" name="confirm_password" placeholder="Repeat new password" required>
+            <button type="button" class="toggle-pw" onclick="togglePassword('conf_pw',this)">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Update Password</button>
+      </form>
+    </div>
+
+    <!-- Change PIN -->
+    <div class="settings-card">
+      <div class="settings-card-title">📌 Change Transaction PIN</div>
+      <form method="POST" class="tx-form">
+        <input type="hidden" name="action" value="change_pin">
+        <div class="form-group">
+          <label>Current PIN</label>
+          <input type="password" name="old_pin" placeholder="Current 4-digit PIN" maxlength="4" inputmode="numeric" required>
+        </div>
+        <div class="form-group">
+          <label>New PIN</label>
+          <input type="password" name="new_pin" placeholder="New 4-digit PIN" maxlength="4" inputmode="numeric" required>
+        </div>
+        <div class="form-group">
+          <label>Confirm New PIN</label>
+          <input type="password" name="confirm_pin" placeholder="Repeat new PIN" maxlength="4" inputmode="numeric" required>
+        </div>
+        <button type="submit" class="btn-primary">Update PIN</button>
+      </form>
+    </div>
+
+    <!-- Account Info -->
+    <div class="settings-card">
+      <div class="settings-card-title">👤 Account Information</div>
+      <div class="summary-list">
+        <div class="summary-row"><span>Full Name</span><strong>{{ account.full_name }}</strong></div>
+        <div class="summary-row"><span>Username</span><strong>{{ account.username }}</strong></div>
+        <div class="summary-row"><span>Account No</span><strong>{{ account.account_number }}</strong></div>
+        <div class="summary-row"><span>Account Type</span><strong>{{ account.account_type }}</strong></div>
+        <div class="summary-row"><span>Phone</span><strong>{{ account.phone }}</strong></div>
+        <div class="summary-row"><span>Date Opened</span><strong>{{ account.date_opened }}</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <a href="{{ url_for('dashboard') }}" class="btn-back">← Back to Dashboard</a>
+</div>
+{% endblock %}

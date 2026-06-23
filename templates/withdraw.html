@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Withdraw — RonnyBank{% endblock %}
+{% block content %}
+<div class="tx-page">
+  <div class="tx-card">
+    <div class="tx-card-header withdraw-header">
+      <div class="tx-card-icon">⬆️</div>
+      <h1>Withdraw Money</h1>
+      <p>Available: <strong>KES {{ "{:,.2f}".format(account.balance) }}</strong></p>
+    </div>
+    <form method="POST" class="tx-form">
+      <div class="form-group">
+        <label>Amount (KES)</label>
+        <input type="number" name="amount" placeholder="Enter amount" min="1" step="0.01" required autofocus>
+        <span class="form-hint">Daily limit: KES 100,000 · Min balance: KES 100 must remain</span>
+      </div>
+      <div class="form-group">
+        <label>Transaction PIN</label>
+        <input type="password" name="pin" placeholder="Enter your 4-digit PIN" maxlength="4" inputmode="numeric" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Confirm Withdrawal →</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-back">← Back to Dashboard</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

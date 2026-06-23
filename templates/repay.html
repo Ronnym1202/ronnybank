@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Repay Loan — RonnyBank{% endblock %}
+{% block content %}
+<div class="tx-page">
+  <div class="tx-card">
+    <div class="tx-card-header repay-header">
+      <div class="tx-card-icon">💳</div>
+      <h1>Repay Loan</h1>
+      <p>Outstanding: <strong>KES {{ "{:,.2f}".format(account.loan_balance) }}</strong></p>
+    </div>
+    {% if account.loan_balance <= 0 %}
+    <div class="success-msg">✅ You have no outstanding loans. You're all clear!</div>
+    <a href="{{ url_for('dashboard') }}" class="btn-back center">← Back to Dashboard</a>
+    {% else %}
+    <form method="POST" class="tx-form">
+      <div class="form-group">
+        <label>Repayment Amount (KES)</label>
+        <input type="number" name="amount"
+               placeholder="Amount to repay"
+               min="1" max="{{ account.loan_balance }}" step="0.01" required autofocus>
+        <span class="form-hint">Your balance: KES {{ "{:,.2f}".format(account.balance) }}</span>
+      </div>
+      <div class="form-group">
+        <label>Transaction PIN</label>
+        <input type="password" name="pin" placeholder="Enter your 4-digit PIN" maxlength="4" inputmode="numeric" required>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Confirm Repayment →</button>
+      <a href="{{ url_for('dashboard') }}" class="btn-back">← Back to Dashboard</a>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

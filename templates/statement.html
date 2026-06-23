@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Statement — RonnyBank{% endblock %}
+{% block content %}
+<div class="container statement-page">
+  <div class="statement-header">
+    <div>
+      <h1>Account Statement</h1>
+      <p>{{ account.full_name }} · {{ account.account_number }} · {{ account.account_type }}</p>
+    </div>
+    <div class="statement-balance">
+      <span>Current Balance</span>
+      <strong>KES {{ "{:,.2f}".format(account.balance) }}</strong>
+    </div>
+  </div>
+
+  {% if transactions %}
+  <div class="statement-table-wrap">
+    <table class="statement-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Type</th>
+          <th>Note</th>
+          <th>Amount</th>
+          <th>Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for tx in transactions %}
+        <tr class="{{ 'tx-in-row' if tx.type in ['DEPOSIT','TRANSFER IN','LOAN'] else 'tx-out-row' }}">
+          <td>{{ loop.index }}</td>
+          <td>{{ tx.date }}</td>
+          <td><span class="tx-badge {{ 'badge-in' if tx.type in ['DEPOSIT','TRANSFER IN','LOAN'] else 'badge-out' }}">{{ tx.type }}</span></td>
+          <td class="tx-note">{{ tx.get('note', '') }}</td>
+          <td class="{{ 'amount-in' if tx.type in ['DEPOSIT','TRANSFER IN','LOAN'] else 'amount-out' }}">
+            {{ '+' if tx.type in ['DEPOSIT','TRANSFER IN','LOAN'] else '-' }}KES {{ "{:,.2f}".format(tx.amount) }}
+          </td>
+          <td>KES {{ "{:,.2f}".format(tx.balance) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="statement-count">{{ transactions|length }} transaction(s) total</p>
+  {% else %}
+  <div class="no-data-box">📋 No transactions yet on this account.</div>
+  {% endif %}
+
+  <a href="{{ url_for('dashboard') }}" class="btn-back">← Back to Dashboard</a>
+</div>
+{% endblock %}

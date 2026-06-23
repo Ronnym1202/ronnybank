@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Login — RonnyBank Kenya{% endblock %}
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-icon">🏦</div>
+      <h1>Welcome Back</h1>
+      <p>Login to your RonnyBank account</p>
+    </div>
+    <form method="POST" action="{{ url_for('login') }}" class="auth-form">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="Enter your username" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-with-toggle">
+          <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+          <button type="button" class="toggle-pw" onclick="togglePassword('password', this)">👁</button>
+        </div>
+      </div>
+      <button type="submit" class="btn-primary btn-full">Login →</button>
+    </form>
+    <div class="auth-footer">
+      <p>Don't have an account? <a href="{{ url_for('signup') }}">Open one free →</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

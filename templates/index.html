@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}RonnyBank Kenya — Your Trusted Digital Bank{% endblock %}
+{% block content %}
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">🇰🇪 Serving Kenya · Embu County</div>
+    <h1>Banking Made<br><span class="gold">Simple & Secure</span></h1>
+    <p class="hero-sub">Open a free account in minutes. Deposit, withdraw, transfer money, apply for loans — all from your browser, anywhere in Kenya.</p>
+    <div class="hero-btns">
+      <a href="{{ url_for('signup') }}" class="btn-primary btn-lg">Open Free Account →</a>
+      <a href="{{ url_for('login') }}"  class="btn-outline btn-lg">Login</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><strong>Free</strong><span>No charges</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><strong>Secure</strong><span>Encrypted</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><strong>Instant</strong><span>Transfers</span></div>
+      <div class="hstat-div"></div>
+      <div class="hstat"><strong>Loans</strong><span>Available</span></div>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="bank-card">
+      <div class="card-top">
+        <span class="card-bank">RonnyBank</span>
+        <span class="card-chip">▣</span>
+      </div>
+      <div class="card-number">•••• •••• •••• 1234</div>
+      <div class="card-bottom">
+        <div>
+          <div class="card-label">Card Holder</div>
+          <div class="card-value">Your Name</div>
+        </div>
+        <div>
+          <div class="card-label">Expires</div>
+          <div class="card-value">12/29</div>
+        </div>
+        <div class="card-logo">₿</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features">
+  <div class="container">
+    <div class="section-header">
+      <h2>Everything You Need in One Place</h2>
+      <p>A full banking experience — no queues, no paperwork, no fees.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Deposit & Withdraw</h3>
+        <p>Add money via Cash, M-Pesa, Cheque or Bank Transfer. Withdraw anytime with your PIN.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3>Instant Transfers</h3>
+        <p>Send money to any RonnyBank account instantly using their account number.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏦</div>
+        <h3>Loan Services</h3>
+        <p>Apply for a loan up to 3× your balance at just 5% interest. Repay at your pace.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Full Statements</h3>
+        <p>View your complete transaction history — every deposit, withdrawal and transfer.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Bank-Grade Security</h3>
+        <p>Passwords encrypted with SHA-256. PIN required for all transactions.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Works on Any Device</h3>
+        <p>Phone, tablet, laptop — RonnyBank works beautifully on any screen size.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Get Started in 3 Steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Open an Account</h3>
+        <p>Fill in your details and make a minimum deposit of KES 100 to activate your account.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Login Securely</h3>
+        <p>Use your username and password to access your personal banking dashboard.</p>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Bank Freely</h3>
+        <p>Deposit, withdraw, transfer, apply for loans — all from your browser.</p>
+      </div>
+    </div>
+    <div class="center-btn">
+      <a href="{{ url_for('signup') }}" class="btn-primary btn-lg">Open Your Account Now →</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
